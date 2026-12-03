@@ -4,7 +4,6 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import ru.yandex.practicum.order.dto.CreateOrderRequest;
@@ -22,26 +21,23 @@ public class OrderController {
     private final OrderService orderService;
 
     @PostMapping
-    public ResponseEntity<OrderDto> createOrder(@RequestBody @Valid CreateOrderRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(orderService.createOrder(request));
+    @ResponseStatus(HttpStatus.CREATED)
+    public OrderDto createOrder(@RequestBody @Valid CreateOrderRequest request) {
+        return orderService.createOrder(request);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<OrderDto> getOrderById(@PathVariable long id) {
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(orderService.getOrderById(id));
+    public OrderDto getOrderById(@PathVariable long id) {
+        return orderService.getOrderById(id);
     }
 
     @GetMapping
-    public ResponseEntity<List<OrderDto>> getOrders() {
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(orderService.getOrders());
+    public List<OrderDto> getOrders() {
+        return orderService.getOrders();
     }
 
     @GetMapping("${controllers.order.by-email}")
-    public ResponseEntity<List<OrderDto>> getOrdersByEmail(@RequestParam(value = "email") @Email String email) {
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(orderService.getOrdersByEmail(email));
+    public List<OrderDto> getOrdersByEmail(@RequestParam(value = "email") @Email String email) {
+        return orderService.getOrdersByEmail(email);
     }
 }

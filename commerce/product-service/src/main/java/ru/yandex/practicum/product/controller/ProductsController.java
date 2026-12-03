@@ -1,9 +1,11 @@
 package ru.yandex.practicum.product.controller;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Positive;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import ru.yandex.practicum.product.dto.CreateProductRequest;
 import ru.yandex.practicum.product.dto.ProductDto;
@@ -15,46 +17,42 @@ import java.util.List;
 @RestController
 @RequestMapping(path = "${controllers.products.base-path}")
 @RequiredArgsConstructor
+@Validated
 @SuppressWarnings("unused")
 public class ProductsController {
     private final ProductsService productsService;
 
     @PostMapping
-    public ResponseEntity<ProductDto> createProduct(@RequestBody @Valid CreateProductRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(productsService.createProduct(request));
+    @ResponseStatus(HttpStatus.CREATED)
+    public ProductDto createProduct(@RequestBody @Valid CreateProductRequest request) {
+        return productsService.createProduct(request);
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<ProductDto> updateProduct(
-            @PathVariable long id,
+    public ProductDto updateProduct(
+            @PathVariable @Positive Long id,
             @RequestBody @Valid UpdateProductRequest request
     ) {
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(productsService.updateProduct(id, request));
+        return productsService.updateProduct(id, request);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<ProductDto> getProduct(@PathVariable long id) {
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(productsService.getProduct(id));
+    public ProductDto getProduct(@PathVariable @Positive Long id) {
+        return productsService.getProduct(id);
     }
 
     @GetMapping
-    public ResponseEntity<List<ProductDto>> getProducts() {
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(productsService.getProducts());
+    public List<ProductDto> getProducts() {
+        return productsService.getProducts();
     }
 
     @GetMapping("${controllers.products.search}")
-    public ResponseEntity<List<ProductDto>> searchProducts(@RequestParam String query) {
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(productsService.searchProducts(query));
+    public List<ProductDto> searchProducts(@RequestParam @NotBlank String query) {
+        return productsService.searchProducts(query);
     }
 
     @GetMapping("${controllers.products.category}")
-    public ResponseEntity<List<ProductDto>> getProductsByCategory(@PathVariable long categoryId) {
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(productsService.getProductsByCategory(categoryId));
+    public List<ProductDto> getProductsByCategory(@PathVariable @Positive Long categoryId) {
+        return productsService.getProductsByCategory(categoryId);
     }
 }

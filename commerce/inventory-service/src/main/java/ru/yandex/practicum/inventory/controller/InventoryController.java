@@ -3,7 +3,6 @@ package ru.yandex.practicum.inventory.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import ru.yandex.practicum.inventory.dto.InventoryDto;
 import ru.yandex.practicum.inventory.dto.ReserveRequest;
@@ -21,32 +20,28 @@ public class InventoryController {
     private final InventoryService inventoryService;
 
     @PostMapping
-    public ResponseEntity<InventoryDto> createInventory(@RequestBody @Valid UpdateInventoryRequest request) {
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(inventoryService.createInventory(request));
+    @ResponseStatus(HttpStatus.CREATED)
+    public InventoryDto createInventory(@RequestBody @Valid UpdateInventoryRequest request) {
+        return inventoryService.createInventory(request);
     }
 
     @PostMapping("${controllers.inventory.reserve}")
-    public ResponseEntity<ReserveResponse> reserveInventory(@RequestBody @Valid ReserveRequest request) {
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(inventoryService.reserveInventory(request));
+    public ReserveResponse reserveInventory(@RequestBody @Valid ReserveRequest request) {
+        return inventoryService.reserveInventory(request);
     }
 
     @PutMapping
-    public ResponseEntity<InventoryDto> updateInventory(@RequestBody @Valid UpdateInventoryRequest request) {
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(inventoryService.updateInventory(request));
+    public InventoryDto updateInventory(@RequestBody @Valid UpdateInventoryRequest request) {
+        return inventoryService.updateInventory(request);
     }
 
     @GetMapping
-    public ResponseEntity<List<InventoryDto>> getInventories() {
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(inventoryService.getInventories());
+    public List<InventoryDto> getInventories() {
+        return inventoryService.getInventories();
     }
 
     @GetMapping("/{productId}")
-    public ResponseEntity<InventoryDto> getInventoryByProductId(@PathVariable long productId) {
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(inventoryService.getInventoryByProductId(productId));
+    public InventoryDto getInventoryByProductId(@PathVariable long productId) {
+        return inventoryService.getInventoryByProductId(productId);
     }
 }
