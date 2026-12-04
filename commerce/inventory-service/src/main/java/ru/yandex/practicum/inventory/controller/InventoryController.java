@@ -3,6 +3,7 @@ package ru.yandex.practicum.inventory.controller;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import ru.yandex.practicum.inventory.dto.InventoryDto;
 import ru.yandex.practicum.inventory.dto.ReserveRequest;
@@ -28,6 +29,11 @@ public class InventoryController {
     @PostMapping("${controllers.inventory.reserve}")
     public ReserveResponse reserveInventory(@RequestBody @Valid ReserveRequest request) {
         return inventoryService.reserveInventory(request);
+    }
+
+    @PostMapping("${controllers.inventory.release}")
+    public ReserveResponse releaseInventory(@RequestBody @Valid ReserveRequest request) {
+        return inventoryService.releaseInventory(request);
     }
 
     @PutMapping

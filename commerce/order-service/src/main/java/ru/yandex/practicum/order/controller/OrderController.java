@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import ru.yandex.practicum.order.dto.CreateOrderRequest;
 import ru.yandex.practicum.order.dto.OrderDto;
 import ru.yandex.practicum.order.service.OrderService;
+import ru.yandex.practicum.order.service.OrderOrchestrationService;
 
 import java.util.List;
 
@@ -19,11 +20,12 @@ import java.util.List;
 @SuppressWarnings("unused")
 public class OrderController {
     private final OrderService orderService;
+    private final OrderOrchestrationService orderOrchestrationService;
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
     public OrderDto createOrder(@RequestBody @Valid CreateOrderRequest request) {
-        return orderService.createOrder(request);
+        return orderOrchestrationService.createOrder(request);
     }
 
     @GetMapping("/{id}")
